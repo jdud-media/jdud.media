@@ -12,5 +12,9 @@
     "@tailwindcss/cli": "^4.1.0",
     "sharp": "^0.33.0",
     "tailwindcss": "^4.1.0"
+  },
+  "allowScripts": {
+    "@parcel/watcher@2.5.1": true,
+    "sharp@0.33.5": true
   }
 }
