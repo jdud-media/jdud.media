@@ -26,7 +26,9 @@ Install [Homebrew] (https://brew.sh/)
 Install [Node.js](https://nodejs.org) 20+.
 Run the node installer accept the defaults
 
-Requires git 
+Install [VS Code](https://code.visualstudio.com/) 
+
+Install git 
 
     brew install git`
     brew install git-gui`
