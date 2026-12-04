@@ -1,17 +1,283 @@
 @import "tailwindcss";
 
+/* JDUD.MEDIA brand palette (Brand Identity Guide v3).
+   Night = background, Bone = text and light surfaces, Cobalt = the one accent.
+   Gray is retired: secondary text is Bone at lower opacity. */
 @theme {
-  --color-ink: #0f0f10;
-  --color-surface: #18181b;
-  --color-surface-2: #232327;
-  --color-muted: #a1a1aa;
-  --color-accent: #c8a25b;
-  --color-accent-soft: #e3c98c;
+  --color-ink: #0B0E13;            /* Night: main background */
+  --color-night: #0B0E13;
+  --color-bone: #F3F2EE;           /* Bone: text on dark, light backgrounds */
+  --color-accent: #2D5BE3;         /* Cobalt: the dot, buttons, links, highlights */
+  --color-surface: #131922;        /* Night, lifted slightly for cards */
+  --color-surface-2: #1B2330;
+  --color-muted: rgb(243 242 238 / 0.72);
 
-  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+  --font-sans: "Barlow", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
+}
+
+/* Headlines, names and the wordmark are set in Barlow Condensed ExtraBold Italic. */
+.font-display {
+  font-style: italic;
+}
+
+/* Focus-frame mark: four corner brackets, JD inside, a Cobalt dot bottom right.
+   Size with --fm-size on the element. */
+.focus-mark {
+  --fm-size: 44px;
+  --fm-b: calc(var(--fm-size) * 0.075);
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  width: var(--fm-size);
+  height: var(--fm-size);
+  color: var(--color-bone);
+}
+.focus-mark i {
+  position: absolute;
+  width: 34%;
+  height: 34%;
+  border-color: currentColor;
+  border-style: solid;
+  border-width: 0;
+}
+.focus-mark .fm-tl { top: 0; left: 0; border-top-width: var(--fm-b); border-left-width: var(--fm-b); }
+.focus-mark .fm-tr { top: 0; right: 0; border-top-width: var(--fm-b); border-right-width: var(--fm-b); }
+.focus-mark .fm-bl { bottom: 0; left: 0; border-bottom-width: var(--fm-b); border-left-width: var(--fm-b); }
+.focus-mark .fm-br { bottom: 0; right: 0; border-bottom-width: var(--fm-b); border-right-width: var(--fm-b); }
+.focus-mark .fm-jd {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: italic;
+  font-size: calc(var(--fm-size) * 0.5);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.focus-mark .fm-dot {
+  position: absolute;
+  left: 71%;
+  top: 71%;
+  width: 11%;
+  height: 11%;
+  border-radius: 9999px;
+  background: var(--color-accent);
+}
+
+/* ---- Motion ---- */
+
+/* Scroll reveal: main.js adds .reveal, then .is-in when the element enters view. */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hero entrance: each line rises in with a stagger. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(36px); }
+  to { opacity: 1; transform: none; }
+}
+.rise {
+  animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--rise-delay, 0ms);
+}
+
+/* Hero background video: slow push-in so the footage always feels like it's moving. */
+@keyframes drift {
+  from { transform: scale(1.04); }
+  to { transform: scale(1.14); }
+}
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: drift 28s ease-in-out infinite alternate;
+}
+
+/* Horizontal reel strip for vertical clips: swipe on phone, scroll on desktop. */
+.reel-strip {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.reel-strip::-webkit-scrollbar {
+  display: none;
+}
+.reel-strip > * {
+  scroll-snap-align: start;
+}
+
+/* Hover lift for cards. */
+.lift {
+  transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.3s;
+}
+.lift:hover {
+  transform: translateY(-4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal.is-in,
+  .rise,
+  .lift,
+  .lift:hover,
+  .hero-video {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+
+/* ---- Site motion (brand: Night / Bone / Cobalt, sharp and quick) ---- */
+
+/* Pages arrive out of focus and snap sharp, with a slight zoom settling in. */
+@keyframes pageIn {
+  from { opacity: 0; filter: blur(14px); transform: scale(1.035); }
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
+main,
+body > section,
+body > footer {
+  animation: pageIn 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Mobile menu drops in. */
+@keyframes menuDrop {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: none; }
+}
+#mobile-menu:not(.hidden) {
+  animation: menuDrop 0.3s ease both;
+}
+
+/* Header links: a Cobalt rule draws in under the link on hover and on the current page. */
+header nav ul a {
+  position: relative;
+}
+header nav ul a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+header nav ul a:hover::after,
+header nav ul a.text-accent::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Cobalt buttons: a light sheen sweeps across on hover. */
+a.bg-accent {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+a.bg-accent::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 35%, rgba(243, 242, 238, 0.35) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+a.bg-accent:hover::after {
+  transform: translateX(120%);
+}
+
+/* Cards: a Cobalt bar draws across the bottom on hover. */
+.lift {
+  position: relative;
+}
+.lift::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.lift:hover::after {
+  transform: scaleX(1);
+}
+
+/* Photo and film tiles: the focus-frame brackets close in around the image on hover. */
+.tile {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+.tile img {
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.6s ease;
+}
+.tile:hover img {
+  transform: scale(1.06);
+  filter: brightness(0.72);
+}
+.tile::before {
+  --c: var(--color-bone);
+  --l: 28px;
+  --t: 3px;
+  content: "";
+  position: absolute;
+  inset: 14px;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(1.25);
+  transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  background:
+    linear-gradient(var(--c), var(--c)) left top / var(--l) var(--t) no-repeat,
+    linear-gradient(var(--c), var(--c)) left top / var(--t) var(--l) no-repeat,
+    linear-gradient(var(--c), var(--c)) right top / var(--l) var(--t) no-repeat,
+    linear-gradient(var(--c), var(--c)) right top / var(--t) var(--l) no-repeat,
+    linear-gradient(var(--c), var(--c)) left bottom / var(--l) var(--t) no-repeat,
+    linear-gradient(var(--c), var(--c)) left bottom / var(--t) var(--l) no-repeat,
+    linear-gradient(var(--c), var(--c)) right bottom / var(--l) var(--t) no-repeat,
+    linear-gradient(var(--c), var(--c)) right bottom / var(--t) var(--l) no-repeat;
+}
+.tile:hover::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main,
+  #mobile-menu:not(.hidden),
+  header nav ul a::after,
+  a.bg-accent::after,
+  .lift::after,
+  .tile::before,
+  .tile img {
+    animation: none !important;
+    transition: none !important;
+  }
 }

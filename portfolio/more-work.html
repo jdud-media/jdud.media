@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>More work | jdud.media</title>
+  <meta name="description" content="More work photo gallery by JDUD.MEDIA, sports creative producer in DFW.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../dist/output.css">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body class="bg-ink font-sans text-bone antialiased">
+
+  <header class="fixed inset-x-0 top-0 z-50 border-b border-bone/10 bg-night/90 backdrop-blur">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <a href="../index.html" class="flex items-center gap-3" aria-label="JDUD.MEDIA home"><span class="focus-mark" style="--fm-size:44px" aria-hidden="true"><i class="fm-tl"></i><i class="fm-tr"></i><i class="fm-bl"></i><i class="fm-br"></i><span class="fm-jd">JD</span><span class="fm-dot"></span></span><span class="font-display text-2xl font-extrabold uppercase tracking-wide text-bone sm:text-3xl">JDUD<span class="text-accent">.</span>MEDIA</span></a>
+      <ul class="hidden items-center gap-8 font-display text-lg font-semibold uppercase tracking-wider text-muted md:flex">
+        <li><a href="../portfolio.html" class="text-accent transition hover:text-accent">Portfolio</a></li>
+        <li><a href="../about.html" class="transition hover:text-accent">About</a></li>
+        <li><a href="../pricing.html" class="transition hover:text-accent">Pricing</a></li>
+      </ul>
+      <div class="flex items-center gap-3">
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden border border-bone/20 p-2 text-bone transition hover:border-accent hover:text-accent" aria-label="Open menu">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+        <a href="../contact.html" class="bg-accent px-5 py-2 font-display text-lg font-extrabold uppercase tracking-wider text-bone transition hover:bg-bone hover:text-night">
+          Contact
+        </a>
+      </div>
+    </nav>
+    <div id="mobile-menu" class="hidden border-t border-bone/10 bg-night/95 md:hidden">
+      <ul class="space-y-1 px-6 py-4 font-display text-lg font-semibold uppercase tracking-wider text-muted">
+        <li><a href="../portfolio.html" class="block px-4 py-2 transition hover:bg-surface hover:text-accent text-accent">Portfolio</a></li>
+        <li><a href="../about.html" class="block px-4 py-2 transition hover:bg-surface hover:text-accent text-bone">About</a></li>
+        <li><a href="../pricing.html" class="block px-4 py-2 transition hover:bg-surface hover:text-accent text-bone">Pricing</a></li>
+        <li><a href="../contact.html" class="block px-4 py-2 transition hover:bg-surface hover:text-accent text-bone">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-6 pb-24 pt-36">
+    <a href="../portfolio.html" class="font-display text-lg font-bold uppercase tracking-wider text-muted transition hover:text-accent">&larr; All galleries</a>
+    <div class="mb-12 mt-6">
+      <p class="mb-3 font-display text-lg font-semibold uppercase tracking-[0.25em] text-accent">Photo</p>
+      <h1 class="font-display text-5xl font-extrabold uppercase leading-none text-bone sm:text-7xl">More work</h1>
+      <p class="mt-4 max-w-xl text-muted">Church, nightlife and the places around DFW that do not fit anywhere else. <span class="text-bone">6 photos.</span> Tap any photo to view it full screen.</p>
+    </div>
+
+    <div data-gallery class="columns-2 gap-2 md:columns-3 lg:columns-4">
+        <a href="../images/gallery/more-work/001.webp" data-gallery-item class="tile mb-2 block break-inside-avoid bg-surface"><img src="../images/gallery/more-work/001.webp" alt="More work photo 1 of 6" loading="lazy" decoding="async" class="w-full"></a>
+        <a href="../images/gallery/more-work/002.webp" data-gallery-item class="tile mb-2 block break-inside-avoid bg-surface"><img src="../images/gallery/more-work/002.webp" alt="More work photo 2 of 6" loading="lazy" decoding="async" class="w-full"></a>
+        <a href="../images/gallery/more-work/003.webp" data-gallery-item class="tile mb-2 block break-inside-avoid bg-surface"><img src="../images/gallery/more-work/003.webp" alt="More work photo 3 of 6" loading="lazy" decoding="async" class="w-full"></a>
+        <a href="../images/gallery/more-work/004.webp" data-gallery-item class="tile mb-2 block break-inside-avoid bg-surface"><img src="../images/gallery/more-work/004.webp" alt="More work photo 4 of 6" loading="lazy" decoding="async" class="w-full"></a>
+        <a href="../images/gallery/more-work/005.webp" data-gallery-item class="tile mb-2 block break-inside-avoid bg-surface"><img src="../images/gallery/more-work/005.webp" alt="More work photo 5 of 6" loading="lazy" decoding="async" class="w-full"></a>
+        <a href="../images/gallery/more-work/006.webp" data-gallery-item class="tile mb-2 block break-inside-avoid bg-surface"><img src="../images/gallery/more-work/006.webp" alt="More work photo 6 of 6" loading="lazy" decoding="async" class="w-full"></a>
+    </div>
+  </main>
+
+  <footer class="border-t border-bone/10 bg-night py-10">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 text-sm text-muted sm:flex-row">
+      <div class="text-center sm:text-left">
+        <p class="font-display text-xl font-extrabold uppercase text-bone">JDUD<span class="text-accent">.</span>MEDIA</p>
+        <p class="mt-1 font-display text-sm font-semibold uppercase tracking-[0.25em] text-muted">Sports Creative Producer / DFW</p>
+      </div>
+      <p>&copy; <span id="year"></span> JDUD.MEDIA. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="../scripts/main.js" defer></script>
+</body>
+</html>

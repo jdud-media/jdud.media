@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | jdud.media</title>
+  <meta name="description" content="About jdud.media: Josiah Dudley, content producer based in the DFW Metroplex.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./dist/output.css">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+</head>
+<body class="bg-ink font-sans text-bone antialiased">
+
+  <header class="fixed inset-x-0 top-0 z-50 border-b border-bone/10 bg-night/90 backdrop-blur">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <a href="./index.html" class="flex items-center gap-3" aria-label="JDUD.MEDIA home"><span class="focus-mark" style="--fm-size:44px" aria-hidden="true"><i class="fm-tl"></i><i class="fm-tr"></i><i class="fm-bl"></i><i class="fm-br"></i><span class="fm-jd">JD</span><span class="fm-dot"></span></span><span class="font-display text-2xl font-extrabold uppercase tracking-wide text-bone sm:text-3xl">JDUD<span class="text-accent">.</span>MEDIA</span></a>
+      <ul class="hidden items-center gap-8 font-display text-lg font-semibold uppercase tracking-wider text-muted md:flex">
+        <li><a href="./portfolio.html" class="transition hover:text-accent">Portfolio</a></li>
+        <li><a href="./about.html" class="text-accent transition hover:text-accent">About</a></li>
+        <li><a href="./pricing.html" class="transition hover:text-accent">Pricing</a></li>
+      </ul>
+      <div class="flex items-center gap-3">
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden border border-bone/20 p-2 text-bone transition hover:border-accent hover:text-accent" aria-label="Open menu">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+        <a href="./contact.html" class="bg-accent px-5 py-2 font-display text-lg font-extrabold uppercase tracking-wider text-bone transition hover:bg-bone hover:text-night">
+          Contact
+        </a>
+      </div>
+    </nav>
+    <div id="mobile-menu" class="hidden border-t border-bone/10 bg-night/95 md:hidden">
+      <ul class="space-y-1 px-6 py-4 font-display text-lg font-semibold uppercase tracking-wider text-muted">
+        <li><a href="./portfolio.html" class="block px-4 py-2 transition hover:bg-surface hover:text-accent text-bone">Portfolio</a></li>
+        <li><a href="./about.html" class="block px-4 py-2 transition hover:bg-surface hover:text-accent text-accent">About</a></li>
+        <li><a href="./pricing.html" class="block px-4 py-2 transition hover:bg-surface hover:text-accent text-bone">Pricing</a></li>
+        <li><a href="./contact.html" class="block px-4 py-2 transition hover:bg-surface hover:text-accent text-bone">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-6 pb-24 pt-36">
+    <div class="grid items-center gap-12 md:grid-cols-2">
+      <div class="overflow-hidden">
+        <img src="./images/me.webp" alt="Portrait of Josiah Dudley" class="aspect-[4/5] w-full object-cover">
+      </div>
+      <div>
+        <p class="mb-3 font-display text-lg font-bold uppercase tracking-[0.25em] text-accent">About</p>
+        <h1 class="font-display text-5xl font-extrabold uppercase leading-none text-bone sm:text-7xl">Behind the lens</h1>
+        <p class="mt-4 font-display text-lg font-bold uppercase tracking-[0.2em] text-accent">Sports Creative Producer / DFW</p>
+        <p class="mt-6 text-lg leading-relaxed text-bone/80">
+          Hi! My name is Josiah Dudley and I am a Content Producer based out of the DFW Metroplex.
+          I love sports, photography, family, friends, and Church! Don't be a stranger!
+        </p>
+
+        <dl class="mt-8 space-y-4">
+          <div class="grid grid-cols-[5rem_1fr] items-baseline gap-x-4">
+            <dt class="font-display text-base font-bold uppercase tracking-[0.15em] text-accent">Vision</dt>
+            <dd class="text-sm leading-relaxed text-bone/80">Become the go-to content creator for businesses and creators.</dd>
+          </div>
+          <div class="grid grid-cols-[5rem_1fr] items-baseline gap-x-4">
+            <dt class="font-display text-base font-bold uppercase tracking-[0.15em] text-accent">Mission</dt>
+            <dd class="text-sm leading-relaxed text-bone/80">Create content that grows.</dd>
+          </div>
+          <div class="grid grid-cols-[5rem_1fr] items-baseline gap-x-4">
+            <dt class="font-display text-base font-bold uppercase tracking-[0.15em] text-accent">Pillars</dt>
+            <dd class="text-sm leading-relaxed text-bone/80">Storytelling, Growth, Authenticity, Quality</dd>
+          </div>
+        </dl>
+
+        <p class="mt-6 text-lg leading-relaxed text-bone/80">
+          Helping businesses and creators turn their story into content worth watching.
+          Content that attracts attention, builds trust, and elevates brands.
+        </p>
+
+        <a href="./contact.html" class="mt-8 inline-block bg-accent px-8 py-3 font-display text-xl font-bold uppercase tracking-wider text-ink transition hover:bg-bone">
+          Let's work together
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-t border-bone/10 bg-night py-10">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 text-sm text-muted sm:flex-row">
+      <div class="text-center sm:text-left">
+        <p class="font-display text-xl font-extrabold uppercase text-bone">JDUD<span class="text-accent">.</span>MEDIA</p>
+        <p class="mt-1 font-display text-sm font-semibold uppercase tracking-[0.25em] text-muted">Sports Creative Producer / DFW</p>
+      </div>
+      <p>&copy; <span id="year"></span> JDUD.MEDIA. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="./scripts/main.js" defer></script>
+</body>
+</html>
