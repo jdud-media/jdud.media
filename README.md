@@ -21,7 +21,17 @@ portfolio/
 
 ## Local development
 
-Requires [Node.js](https://nodejs.org) 20+.
+Install [Homebrew] (https://brew.sh/) 
+
+Install [Node.js](https://nodejs.org) 20+.
+Run the node installer accept the defaults
+
+Requires git 
+  `brew install git`
+  `brew install git-gui`
+
+Clone repository git
+  `git clone git@github.com:jdud-media/jdud.media.git`
 
 ```bash
 npm install          # install dependencies (first time only)
