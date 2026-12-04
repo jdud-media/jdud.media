@@ -21,7 +21,9 @@
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var seen = false;
   try { seen = sessionStorage.getItem(STORAGE_KEY) === '1'; } catch (e) { /* storage blocked: just play it */ }
-  if (reduce || seen) return;
+  var conn = navigator.connection || {};
+  var slow = conn.saveData || /2g/.test(conn.effectiveType || '');
+  if (reduce || seen || slow) return;
 
   var root = document.createElement('div');
   root.setAttribute('aria-hidden', 'true');

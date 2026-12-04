@@ -47,6 +47,7 @@
   <section class="relative flex min-h-screen items-end overflow-hidden pb-20 pt-32">
     <img src="./images/brownTheatre_hero.webp" alt="" class="absolute inset-0 h-full w-full object-cover">
     <video class="hero-video" data-autoplay autoplay muted loop playsinline preload="auto" poster="./videos/hero-poster.jpg" aria-hidden="true">
+      <source src="./videos/hero-mobile.mp4" type="video/mp4" media="(max-width: 767px)">
       <source src="./videos/hero.mp4" type="video/mp4">
     </video>
     <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/20"></div>
@@ -78,7 +79,7 @@
     <h2 data-reveal class="mb-12 font-display text-5xl font-extrabold uppercase leading-none text-bone sm:text-6xl">Film and photos</h2>
     <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
       <a data-reveal href="./film.html" class="lift group relative block overflow-hidden bg-surface">
-        <video data-autoplay muted loop playsinline preload="metadata" poster="./videos/fast-break-poster.jpg" class="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-105" aria-label="Basketball game film">
+        <video data-autoplay data-preview muted loop playsinline preload="metadata" poster="./videos/fast-break-poster.jpg" class="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-105" aria-label="Basketball game film">
           <source src="./videos/fast-break.mp4" type="video/mp4">
         </video>
         <div class="absolute inset-0 bg-gradient-to-t from-night via-night/20 to-transparent"></div>

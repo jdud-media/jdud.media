@@ -39,7 +39,16 @@ function toggleMobileMenu() {
   }
 
   // Videos: play when on screen, pause when scrolled away. Reduced motion keeps the poster still.
-  var videos = document.querySelectorAll('video[data-autoplay]');
+  var constrained = window.matchMedia && window.matchMedia('(hover: none), (max-width: 767px)').matches;
+  var videos = Array.prototype.filter.call(document.querySelectorAll('video[data-autoplay]'), function (v) {
+    if (constrained && v.hasAttribute('data-preview')) {
+      v.removeAttribute('autoplay');
+      v.pause();
+      v.preload = 'none';
+      return false;
+    }
+    return true;
+  });
   if (reduce) {
     Array.prototype.forEach.call(videos, function (v) { v.removeAttribute('autoplay'); v.pause(); });
   } else if (canObserve && videos.length) {
