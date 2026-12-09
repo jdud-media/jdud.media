@@ -29,6 +29,7 @@ window.JDUD_PRICES = {
     deposit: "A 50% deposit holds your dates and is non-refundable once paid. The balance is due 7 days before the first game.",
     confirm: "I personally confirm your final price and date within 24 hours of your request.",
     revisions: "Two rounds of minor edits (color, crop, selects) are included within 14 days of delivery. Major changes are billed separately.",
+    travel: "Flights, hotels and meals are billed at the rates shown, and receipts are available on request.",
     cancellation: "Cancel more than 14 days before the first date and your deposit is refunded minus a $50 processing fee. Within 14 days, the deposit is non-refundable."
   },
 
@@ -38,6 +39,13 @@ window.JDUD_PRICES = {
   travel: {
     freeMiles: 30,        // one-way miles from Forney with no travel fee
     perMile: 0.8,         // per extra mile, counted both ways, charged per trip
+  },
+
+  // Out-of-town costs, added on top of the coverage price when we travel.
+  outOfTown: {
+    flight: { label: "Round-trip flight", price: 350 },
+    hotel: { label: "Hotel", price: 150, unit: "night" },
+    meals: { label: "Meals", price: 75, unit: "day" }
   },
 
   // Per-game ladder used by every per-game product.

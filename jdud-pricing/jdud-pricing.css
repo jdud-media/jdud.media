@@ -161,3 +161,8 @@ button.jdp-tier.is-on:hover { border-color: var(--jdp-accent); }
 .jdp-terms ul { margin: 0; padding-left: 18px; font-size: 14px; color: var(--jdp-muted); display: flex; flex-direction: column; gap: 4px; }
 .jdp-mix .jdp-help { margin-top: 14px; }
 .jdp-table td small, .jdp-table th small { display: block; }
+
+/* Out-of-town trip inputs (Step 4). */
+.jdp-trip { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; align-items: end; }
+.jdp-trip .jdp-check { margin-top: 0; }
+.jdp-trip input[type="number"] { width: 100%; }

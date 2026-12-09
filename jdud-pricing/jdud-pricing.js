@@ -47,6 +47,7 @@
     mix: false,
     mixCinematic: 1,
     miles: 25,
+    trip: { flight: false, hotelNights: 0, mealDays: 0 },
     addOns: {},          // id -> qty
     name: "", phone: "", email: "", team: "", venue: "", player: "",
     dateValue: "", dates: "", notes: ""
@@ -108,6 +109,11 @@
     if (tpt > 0) {
       lines.push({ label: "Travel", detail: plural(n, "trip") + " × " + money(tpt) + " (" + (state.miles - P.travel.freeMiles) + " mi past " + P.travel.freeMiles + ", both ways)", amount: n * tpt });
     }
+
+    var o = P.outOfTown;
+    if (state.trip.flight) lines.push({ label: o.flight.label, detail: "", amount: o.flight.price });
+    if (state.trip.hotelNights > 0) lines.push({ label: o.hotel.label, detail: plural(state.trip.hotelNights, "night") + " × " + money(o.hotel.price), amount: state.trip.hotelNights * o.hotel.price });
+    if (state.trip.mealDays > 0) lines.push({ label: o.meals.label, detail: plural(state.trip.mealDays, "day") + " × " + money(o.meals.price), amount: state.trip.mealDays * o.meals.price });
 
     if (cov === "cinematic" && !mixOn && n >= P.bonuses.cinematicSeason.minGames) {
       bonus = P.bonuses.cinematicSeason; hypeFree = true;
@@ -290,6 +296,11 @@
       h += '<div class="jdp-miles"><label class="jdp-range"><span>About <strong data-out="miles">' + state.miles + "</strong> miles from " + esc(P.business.homeBase) + ' (one way)</span><input type="range" min="0" max="' + MAX_MILES + '" step="1" data-field="miles" value="' + state.miles + '"></label>' +
         '<label class="jdp-field jdp-miles-n"><span>Miles, one way</span><input type="number" min="0" max="' + MAX_MILES + '" inputmode="numeric" data-field="miles" value="' + state.miles + '"></label></div>';
       h += '<p class="jdp-help" data-out="travel">' + travelText() + "</p>";
+      var o = P.outOfTown, tr = state.trip;
+      h += '<h4 class="jdp-sub">Out-of-town trip</h4><p class="jdp-help">Only if we are traveling for the games. Billed at the rates shown.</p>';
+      h += '<div class="jdp-trip"><label class="jdp-check"><input type="checkbox" data-field="tripFlight"' + (tr.flight ? " checked" : "") + "> " + esc(o.flight.label) + " (" + money(o.flight.price) + ")</label>" +
+        '<label class="jdp-field"><span>Hotel nights (' + money(o.hotel.price) + " each)</span><input type=\"number\" min=\"0\" max=\"60\" inputmode=\"numeric\" data-field=\"hotelNights\" value=\"" + tr.hotelNights + "\"></label>" +
+        '<label class="jdp-field"><span>Meal days (' + money(o.meals.price) + " each)</span><input type=\"number\" min=\"0\" max=\"60\" inputmode=\"numeric\" data-field=\"mealDays\" value=\"" + tr.mealDays + "\"></label></div>";
       h += '<h4 class="jdp-sub">Extras</h4><div class="jdp-addons">';
       P.addOns.forEach(function (a) {
         var q = state.addOns[a.id] || 0, once = a.unit === "once";
@@ -327,6 +338,10 @@
     h += "<li><span>Coverage</span>" + esc(C[cov] ? C[cov].label : "") + "</li>";
     h += "<li><span>Travel</span>" + esc(state.miles + " miles one way. " + travelText()) + "</li>";
     var extras = P.addOns.filter(function (a) { return state.addOns[a.id]; }).map(function (a) { return a.label + (a.unit === "once" ? "" : " × " + state.addOns[a.id]); });
+    var tr = state.trip;
+    if (tr.flight) extras.unshift(P.outOfTown.flight.label);
+    if (tr.hotelNights > 0) extras.unshift(plural(tr.hotelNights, "hotel night"));
+    if (tr.mealDays > 0) extras.unshift(plural(tr.mealDays, "meal day"));
     h += "<li><span>Extras</span>" + esc(extras.length ? extras.join(", ") : "None") + "</li>";
     h += "</ul>";
     h += '<table class="jdp-table"><tbody>';
@@ -344,6 +359,7 @@
     var p = P.policies;
     return '<div class="jdp-terms"><h4 class="jdp-sub">Booking terms</h4><ul>' +
       "<li>" + esc(p.deposit) + "</li>" +
+      "<li>" + esc(p.travel) + "</li>" +
       "<li>" + esc(p.confirm) + "</li>" +
       "<li>Revisions: " + esc(p.revisions) + "</li>" +
       "<li>Cancellation: " + esc(p.cancellation) + "</li>" +
@@ -517,6 +533,10 @@
       syncMiles();
       return;
     }
+    if (f === "hotelNights" || f === "mealDays") {
+      state.trip[f] = clamp(Math.round(Number(t.value)) || 0, 0, 60);
+      return;
+    }
     if (t.type === "number") {
       var v = Math.round(Number(t.value));
       if (!v) return;   // ignore empty or zero while typing
@@ -535,6 +555,7 @@
     var t = e.target, f = t.getAttribute("data-field"), a = t.getAttribute("data-addon");
     if (a) { state.addOns[a] = t.checked ? 1 : 0; render(); return; }
     if (!f || f === "miles") return;
+    if (f === "tripFlight") { state.trip.flight = t.checked; render(); return; }
     if (t.type === "checkbox") {
       state[f] = t.checked;
       if (f === "mix" && t.checked) state.mixCinematic = halfOf(state.games);
