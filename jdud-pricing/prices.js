@@ -5,9 +5,9 @@
   Change a number, save, commit, and push to GitHub. The plan
   builder on your site updates itself.
 
-  Rates come from the Jdud.Media pricing tracker (16-20 basketball
-  jobs a month, no lens rental, 30 min of photo editing).
-  Keep every per-game rate at or above your tracker minimum.
+
+  Rates follow the Dec 8, 2026 fix spec (checked against DFW competitors).
+  Every per-game product uses the same ladder: 1-3 / 4-5 / 6-9 / 10+ games.
 */
 window.JDUD_PRICES = {
   business: {
@@ -18,118 +18,126 @@ window.JDUD_PRICES = {
     instagram: "@jdud.media"
   },
 
-  // Sales tax estimate shown on every plan (Texas 6.25% + local up to 2%).
-  salesTaxRate: 0.0825,
-
   // Deposit to hold dates.
   depositRate: 0.5,
 
   // How long a plan's prices are held, in days.
   priceHoldDays: 14,
 
-  travel: {
-    freeMiles: 30,        // one-way miles from Forney with no travel fee
-    perMile: 0.8,         // per extra mile, counted both ways
+  // Booking terms shown on the plan summary and the final plan.
+  policies: {
+    deposit: "A 50% deposit holds your dates and is non-refundable once paid. The balance is due 7 days before the first game.",
+    confirm: "I personally confirm your final price and date within 24 hours of your request.",
+    revisions: "Two rounds of minor edits (color, crop, selects) are included within 14 days of delivery. Major changes are billed separately.",
+    cancellation: "Cancel more than 14 days before the first date and your deposit is refunded minus a $50 processing fee. Within 14 days, the deposit is non-refundable."
   },
 
-  // Per-game rates. "tiers" are based on how many games are booked.
+  // Shown under the calculator and in the plan summary.
+  coversText: "You are not just paying for the hours at the game. Your price covers my time shooting and editing, travel and gas to get to your gym, professional camera gear and the wear and tear on it, and editing software. I also pay income and self-employment taxes on what I earn, so my prices account for that. That is how I can deliver a full edited gallery in 24 hours and be there for every level, every game.",
+
+  travel: {
+    freeMiles: 30,        // one-way miles from Forney with no travel fee
+    perMile: 0.8,         // per extra mile, counted both ways, charged per trip
+  },
+
+  // Per-game ladder used by every per-game product.
+  ladder: {
+    breaks: [1, 4, 6, 10],
+    labels: ["1-3 games", "4-5 games", "6-9 games", "10+ games"]
+  },
+
+  // Coverage options. "rates" are per game for [1-3, 4-5, 6-9, 10+].
   coverage: {
     photos: {
       label: "Game photos",
       short: "Photos",
-      blurb: "Full-game coverage from warmups to the final buzzer, edited and delivered in an online gallery within 24 hours.",
-      includes: [
-        "Warmups, action, bench and postgame moments",
-        "Edited gallery delivered within 24 hours",
-        "High-res downloads ready to post or print"
-      ],
-      // single-game prices by who it's for
-      single: { team: 295, athlete: 275, teamFirstTime: 275 },
-      // 4 or more games
-      season: { minGames: 4, rate: 265 }
+      blurb: "Full-game coverage from warmups to the final buzzer, with a full edited gallery online. Typically 100+ edited photos per game. Delivered in 24 hours.",
+      rates: [275, 260, 250, 240]
     },
     combo: {
       label: "Photos + short recap",
       short: "Photos + recap",
-      blurb: "The full photo gallery plus a 20-30 second vertical recap made for Instagram and TikTok.",
-      includes: [
-        "Everything in game photos",
-        "20-30 second vertical recap, posted-ready within 24 hours",
-        "Licensed music and clean, natural color"
-      ],
-      recapAddOn: 140,      // added to the photo rate for 1-3 games
-      tiers: [
-        { minGames: 4, rate: 405 },
-        { minGames: 6, rate: 380 },
-        { minGames: 10, rate: 365 }
-      ]
+      blurb: "Everything in Game photos, plus a 20-30 second vertical recap for Instagram and TikTok. Photos in 24 hours, recap in 32 hours.",
+      rates: [415, 395, 375, 355]
     },
     recap: {
       label: "Short recap only",
       short: "Short recap",
-      blurb: "A 20-30 second vertical recap of the game, built for social media.",
-      includes: [
-        "20-30 second vertical recap",
-        "Delivered within 24 hours",
-        "Licensed music"
-      ],
-      tiers: [
-        { minGames: 1, rate: 250 },
-        { minGames: 6, rate: 240 },
-        { minGames: 10, rate: 225 }
-      ]
+      blurb: "A 20-30 second vertical recap for Instagram and TikTok. Delivered in 32 hours.",
+      rates: [250, 250, 235, 220]
     },
     cinematic: {
       label: "Cinematic game film",
       short: "Cinematic film",
-      blurb: "A 60-90 second cinematic film of the game, color graded and cut to licensed music.",
-      includes: [
-        "60-90 second cinematic film",
-        "Vertical and horizontal versions",
-        "10-15 second teaser the day after",
-        "Final film delivered within 48 hours"
-      ],
-      tiers: [
-        { minGames: 1, rate: 350 },
-        { minGames: 6, rate: 330 },
-        { minGames: 10, rate: 315 }
-      ]
+      blurb: "A 60-90 second film, color graded and cut to licensed music. Delivered in 48 to 72 hours.",
+      rates: [350, 350, 330, 310]
+    },
+    mediaday: {
+      label: "Media Day",
+      short: "Media Day",
+      blurb: "Posed team photos, individual headshots and action shots on site. Full edited gallery delivered in 48 hours.",
+      team: 750,           // per team media day
+      individual: 295,     // per individual media day
+      perPlayer: { price: 45, minimum: 450, note: "Team pricing is the default. Per-player pricing is available for smaller groups." }
     },
     workout: {
       label: "Workout or training session",
       short: "Workout session",
-      blurb: "Photos from a training session, skills workout or open gym.",
-      includes: [
-        "Up to about 2 hours on site",
-        "Edited gallery within 24 hours"
-      ],
-      rate: 220
+      blurb: "Photos from a training session, skills workout or open gym. Up to about 2 hours on site. Delivered in 24 hours.",
+      rate: 220            // flat per session
+    },
+    focused: {
+      label: "Focused athlete coverage",
+      short: "Focused athletes",
+      blurb: "Photos focused on the athletes you book, not a full team gallery. Edited gallery delivered in 24 hours.",
+      perAthlete: 75,      // per athlete per game
+      minAthletes: 4
     }
   },
 
+  // Big Game Mix: upgrade some recap games to cinematic, for +upcharge each.
+  bigGameMix: { upcharge: 90, minGames: 2, coverage: "recap" },
+
   // Free bonuses that unlock at 10+ games.
   bonuses: {
-    cinematicSeason: { minGames: 10, label: "End-of-season hype video", value: 400 },
+    cinematicSeason: { minGames: 10, label: "End-of-season hype video", value: 550 },
     recapSeason: { minGames: 10, label: "One cinematic upgrade for a big game of your choice", value: 90 }
+  },
+
+  // Wording for "Extra game" changes with the coverage the family chose.
+  extraGameWhat: {
+    photos: "photos",
+    combo: "photos and a recap",
+    recap: "a recap",
+    cinematic: "a cinematic film",
+    workout: "photos",
+    mediaday: "photos",
+    focused: "photos"
   },
 
   addOns: [
     { id: "seniorNight", label: "Senior Night spotlight", price: 150, unit: "each",
-      note: "Extra photos of each senior and their family on Senior Night." },
-    { id: "playerReel", label: "Player highlight reel", price: 150, unit: "each",
-      note: "A highlight reel built around one player. Good for recruiting." },
-    { id: "hypeVideo", label: "End-of-season hype video", price: 400, unit: "once",
-      note: "A season-long film for the banquet or social media." },
+      blurb: "A portrait session with each senior and extra photos of their family on Senior Night. Priced per senior." },
+    { id: "playerReel", label: "Player highlight reel", price: 185, unit: "each",
+      blurb: "A full highlight video built from game footage, good for recruiting. Delivered in 48 to 72 hours." },
+    { id: "hypeVideo", label: "End-of-season hype video", price: 550, unit: "once",
+      blurb: "A 60-90 second season recap film, filmed at games and practices throughout the season, for the banquet or social media." },
     { id: "extraGame", label: "Extra game, same day and gym", price: 165, unit: "each",
-      note: "Photos from JV or another game in the same gym that day." },
-    { id: "extraHour", label: "Extra time on site", price: 50, unit: "hour",
-      note: "For media days, team photos or anything past the game." }
+      blurb: "Coverage of a JV, freshman or extra game at the same venue that day: {what}." },
+    { id: "extraHour", label: "Extra time on site", price: 85, unit: "hour",
+      blurb: "For media days, team photos, or anything past the game." }
   ],
 
-  // Sports. Set enabled:true to turn a sport back on.
+  // Sports. Set enabled:true to turn a sport on. "other" asks the family to name it.
   sports: [
     { id: "basketball", label: "Basketball", enabled: true },
-    { id: "football", label: "Football", enabled: false, offNote: "Back next season" },
+    { id: "football", label: "Football", enabled: true },
+    { id: "volleyball", label: "Volleyball", enabled: true },
+    { id: "soccer", label: "Soccer", enabled: true },
+    { id: "lacrosse", label: "Lacrosse", enabled: true },
+    { id: "golf", label: "Golf", enabled: true },
+    { id: "dance", label: "Dance", enabled: true },
+    { id: "cheer", label: "Cheer", enabled: true },
     { id: "other", label: "Other sport or event", enabled: true }
   ]
 };

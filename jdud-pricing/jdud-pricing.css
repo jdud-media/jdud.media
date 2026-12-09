@@ -30,7 +30,7 @@
 
 .jdp-progress { list-style: none; padding: 0; margin: 0 0 28px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
 .jdp-progress li { border-top: 3px solid var(--jdp-line); padding-top: 8px; font-size: 12px; color: var(--jdp-muted); }
-.jdp-progress li.is-done { border-color: rgba(227, 163, 90, .5); }
+.jdp-progress li.is-done { border-color: rgba(243, 242, 238, .6); }
 .jdp-progress li.is-now { border-color: var(--jdp-accent); color: var(--jdp-text); font-weight: 600; }
 @media (max-width: 640px) { .jdp-progress li span { display: none; } .jdp-progress li.is-now span { display: inline; white-space: nowrap; } }
 
@@ -42,7 +42,7 @@
 .jdp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
 .jdp-grid-2 { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
 .jdp-choice, .jdp-card { text-align: left; background: var(--jdp-surface); border: 1px solid var(--jdp-line); border-radius: var(--jdp-r); padding: 16px 18px; cursor: pointer; display: flex; flex-direction: column; gap: 4px; min-height: 44px; transition: border-color .15s, background .15s; }
-.jdp-choice:hover, .jdp-card:hover { border-color: rgba(227, 163, 90, .55); }
+.jdp-choice:hover, .jdp-card:hover { border-color: rgba(243, 242, 238, .55); }
 .jdp-choice.is-on, .jdp-card.is-on { border-color: var(--jdp-accent); background: #14203d; }
 .jdp-choice-t { font-weight: 600; }
 .jdp-choice-s { font-size: 14px; color: var(--jdp-muted); }
@@ -74,6 +74,9 @@
 .jdp-tier { flex: 1 1 120px; padding: 12px 14px; border: 1px solid var(--jdp-line); border-radius: var(--jdp-r-sm); display: flex; flex-direction: column; font-size: 14px; color: var(--jdp-muted); }
 .jdp-tier strong { font-size: 20px; color: var(--jdp-text); font-variant-numeric: tabular-nums; }
 .jdp-tier.is-on { border-color: var(--jdp-accent); background: #14203d; }
+button.jdp-tier { flex: 1 1 120px; background: var(--jdp-surface); text-align: left; cursor: pointer; color: var(--jdp-muted); transition: border-color .15s, background .15s; min-height: 44px; }
+button.jdp-tier:hover { border-color: rgba(243, 242, 238, .55); }
+button.jdp-tier.is-on:hover { border-color: var(--jdp-accent); }
 .jdp-mix { margin-top: 8px; }
 .jdp-inline { display: inline-flex; align-items: center; margin-top: 12px; margin-left: 30px; color: var(--jdp-muted); }
 
@@ -130,3 +133,31 @@
 
 /* Sports-style buttons: square, uppercase condensed type. */
 #jdud-pricing .jdp-btn { text-transform: uppercase; letter-spacing: .04em; font-family: var(--jdp-display); font-size: 20px; }
+
+/* Spec update: running total, plan summary, booking terms, new products. */
+.jdp-card-s { font-size: 14px; color: var(--jdp-muted); }
+.jdp-prompt { margin: 14px 0 0; color: var(--jdp-text); font-weight: 600; }
+.jdp-field-w { grid-column: 1 / -1; }
+.jdp-field-inline { margin-top: 18px; max-width: 420px; }
+.jdp-miles { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-end; }
+.jdp-miles .jdp-range { flex: 1 1 320px; }
+.jdp-miles-n { width: 120px; }
+.jdp-miles-n input { width: 100%; }
+.jdp-athletes { margin-bottom: 14px; }
+.jdp-athletes .jdp-field { width: 200px; }
+.jdp-athletes input { width: 100%; }
+.jdp-sticky { position: sticky; bottom: 12px; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 24px; padding: 14px 18px; background: var(--jdp-surface-2); border: 1px solid var(--jdp-line); border-radius: var(--jdp-r); }
+.jdp-sticky span { color: var(--jdp-muted); }
+.jdp-sticky small { font-size: 12px; }
+.jdp-sticky strong { font-family: var(--jdp-display); font-size: 30px; color: var(--jdp-accent); font-variant-numeric: tabular-nums; }
+.jdp-sum { margin-top: 32px; padding: 22px; background: var(--jdp-surface); border: 1px solid var(--jdp-line); border-radius: var(--jdp-r); }
+.jdp-sum .jdp-sub { margin-top: 0; }
+.jdp-sum-list { list-style: none; padding: 0; margin: 0 0 16px; display: flex; flex-direction: column; gap: 6px; }
+.jdp-sum-list li { display: flex; gap: 12px; }
+.jdp-sum-list span { min-width: 90px; color: var(--jdp-muted); font-size: 14px; }
+.jdp-covers { margin: 18px 0 0; font-size: 14px; color: var(--jdp-muted); max-width: 70ch; }
+.jdp-covers strong { color: var(--jdp-text); }
+.jdp-terms { margin-top: 18px; padding-top: 4px; border-top: 1px solid var(--jdp-line); }
+.jdp-terms ul { margin: 0; padding-left: 18px; font-size: 14px; color: var(--jdp-muted); display: flex; flex-direction: column; gap: 4px; }
+.jdp-mix .jdp-help { margin-top: 14px; }
+.jdp-table td small, .jdp-table th small { display: block; }
